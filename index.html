@@ -69,8 +69,11 @@
       <img src="image/parque.png" alt="temperos" class="parque">
     </section>
   </main>
-  <footer>
-    <section class="rodape">
+  <footer class="site-footer">
+    <button class="footer-toggle" aria-expanded="false" aria-controls="footerMenu">
+    ☰ Menu
+  </button>
+    <section class="rodape" id="footerMenu">
       <div>
         <h2>Institucional</h2>
         <ul>
@@ -106,3 +109,13 @@
   </footer>
 </body>
 </html>
+
+<script>
+  const toggle = document.querySelector('.footer-toggle');
+  const footer = document.querySelector('.site-footer');
+
+  toggle.addEventListener('click', () => {
+    const isOpen = footer.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+</script>
